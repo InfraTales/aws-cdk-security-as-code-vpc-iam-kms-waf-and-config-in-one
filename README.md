@@ -1,5 +1,7 @@
 # InfraTales | AWS CDK Security as Code: VPC, IAM, KMS, WAF and Config in One Stack
 
+> **Status (2026-12-29): diagram-only design note, not deployable code and not production-ready.** This repo contains diagrams and docs only — there is no CDK app or stack code here, so the Getting Started/Deployment commands below are template boilerplate and will not run as-is. It is kept for the design idea (VPC tiers, KMS, WAF, Config and CloudTrail expressed as code). For the maintained, code-backed security baseline see [aws-cdk-security-baseline-for-financial-services-12](https://github.com/InfraTales/aws-cdk-security-baseline-for-financial-services-12). For IAM policy checks in CI, see the flagship [iam-policy-ci](https://github.com/InfraTales/iam-policy-ci). More from the author: https://rahulladumor.com
+
 **AWS CDK (TYPESCRIPT) reference architecture — security pillar | advanced level**
 
 > Your security audit just flagged 23 findings because someone manually clicked through the AWS console to 'harden' a VPC six months ago and nobody can reproduce what they did. CloudTrail is enabled but not in every region, Config rules exist but were never enforced, and IAM policies grew by copy-paste until least-privilege became a memory. The real problem is that security configuration in most AWS accounts is undocumented tribal knowledge, not code — and the next compliance review or incident will expose exactly that gap.
@@ -27,10 +29,10 @@
 
 ## 🎯 Overview
 
-The stack provisions a multi-AZ VPC with strict subnet isolation — public, private, and isolated tiers — then places EC2 workloads exclusively in private subnets behind security groups generated from a central SecurityConfig class. KMS customer-managed keys encrypt S3, Secrets Manager, and CloudTrail at rest, with CloudTrail writing to a locked-down S3 bucket and shipping to CloudWatch Logs for near-real-time alerting. AWS Config records resource-level changes and enforces managed rules, WAF protects any public-facing endpoints, and all credentials are vended through Secrets Manager rather than environment variables — every one of these controls is expressed as CDK TypeScript constructs so the security posture is reproducible, diffable, and PR-reviewable.
+The design describes a stack that would provision a multi-AZ VPC with strict subnet isolation — public, private, and isolated tiers — then places EC2 workloads exclusively in private subnets behind security groups generated from a central SecurityConfig class. KMS customer-managed keys encrypt S3, Secrets Manager, and CloudTrail at rest, with CloudTrail writing to a locked-down S3 bucket and shipping to CloudWatch Logs for near-real-time alerting. AWS Config records resource-level changes and enforces managed rules, WAF protects any public-facing endpoints, and all credentials are vended through Secrets Manager rather than environment variables — the intent is for these controls to be expressed as CDK TypeScript constructs so the security posture is reproducible, diffable, and PR-reviewable (that code is not in this repo — see the canonical baseline linked above).
 
 **Pillar:** SECURITY — part of the [InfraTales AWS Reference Architecture series](https://infratales.com).
-**Target audience:** advanced cloud and DevOps engineers building production AWS infrastructure.
+**Target audience:** advanced cloud and DevOps engineers building AWS infrastructure.
 
 ---
 
@@ -74,8 +76,8 @@ AWS CLI configured with appropriate permissions
 ### Install
 
 ```bash
-git clone https://github.com/InfraTales/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/InfraTales/aws-cdk-security-as-code-vpc-iam-kms-waf-and-config-in-one.git
+cd aws-cdk-security-as-code-vpc-iam-kms-waf-and-config-in-one
 npm install
 ```
 
@@ -118,7 +120,7 @@ cdk deploy --context env=prod --require-approval broadening
 
 ## 📖 Full Guide on InfraTales
 
-This repo contains **sanitized reference code**. The full production guide covers:
+This repo contains **reference material**. The full guide covers:
 
 - Complete AWS CDK (TYPESCRIPT) stack walkthrough with annotated code
 - Step-by-step deployment sequence with validation checkpoints
@@ -127,7 +129,7 @@ This repo contains **sanitized reference code**. The full production guide cover
 - Alternatives considered and the exact reasons they were ruled out
 - Post-deploy validation checklist
 
-**→ [Read the Full Production Guide on InfraTales](https://infratales.com/aws-cdk-security-as-code-vpc-iam-kms-and-config-stack/)**
+**→ [Read the Full Guide on InfraTales](https://infratales.com/aws-cdk-security-as-code-vpc-iam-kms-and-config-stack/)**
 
 ---
 
